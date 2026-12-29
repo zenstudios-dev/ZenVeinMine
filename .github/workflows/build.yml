@@ -1,0 +1,18 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    uses: zenstudios-dev/.github/.github/workflows/reusable-plugin-ci.yml@main
+    with:
+      plugin-name: ZenVeinMine
+      needs-zenlib: true

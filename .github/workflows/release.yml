@@ -1,0 +1,26 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      retry_tag:
+        description: Existing release tag (e.g. v1.0.0) to retry artifact publication
+        required: false
+        default: ""
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release:
+    uses: zenstudios-dev/.github/.github/workflows/reusable-release.yml@main
+    with:
+      plugin-name: ZenVeinMine
+      needs-zenlib: true
+      retry-tag: ${{ inputs.retry_tag || '' }}
+      modrinth-loaders: '["paper", "purpur"]'
+    secrets: inherit
